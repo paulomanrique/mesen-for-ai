@@ -22,7 +22,7 @@ fi
 ROM=$(realpath "$ROM")
 LUA_SCRIPT=$(realpath "$LUA_SCRIPT")
 
-MESEN_BIN=${MESEN_BIN:-"$HOME/tools/mesen-src/bin/linux-x64/Release/Mesen"}
+MESEN_BIN=${MESEN_BIN:-"$HOME/code/tools/mesen-src/bin/linux-x64/Release/Mesen"}
 if [[ ! -x "$MESEN_BIN" ]]; then
   echo "Mesen binary not executable: $MESEN_BIN" >&2
   exit 69
