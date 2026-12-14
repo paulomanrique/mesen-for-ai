@@ -133,7 +133,7 @@ def _free_port() -> int:
         return int(sock.getsockname()[1])
 
 
-def _wait_for_bridge(session: Session, ready: Path, timeout: float = 15.0) -> None:
+def _wait_for_bridge(session: Session, ready: Path, timeout: float = 240.0) -> None:
     deadline = time.monotonic() + timeout
     last_error: Exception | None = None
     while time.monotonic() < deadline:
