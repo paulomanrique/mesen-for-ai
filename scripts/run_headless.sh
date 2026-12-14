@@ -89,6 +89,13 @@ cat > "$MESEN_CONFIG_HOME/settings.json" <<JSON
 JSON
 
 export HOME="$SESSION_HOME"
+# MesenCE resolves its config home from XDG_CONFIG_HOME when set
+# (SpecialFolder.ApplicationData); an inherited XDG_CONFIG_HOME would
+# point it at the real user config dir, which has no settings.json,
+# and Program.Main then opens the first-run wizard and hangs forever
+# instead of entering testrunner mode. Unset it (ff2 mesen_headless.sh
+# precedent) so the isolated session home above is the one used.
+unset XDG_CONFIG_HOME
 export DOTNET_ROLL_FORWARD="${DOTNET_ROLL_FORWARD:-Major}"
 
 cd "$SESSION_WORK"
