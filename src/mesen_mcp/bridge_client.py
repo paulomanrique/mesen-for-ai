@@ -10,7 +10,7 @@ from typing import Any
 class BridgeClient:
     host: str
     port: int
-    timeout: float = 60.0
+    timeout: float = 180.0
     _next_id: int = 1
 
     def request(self, command: str, args: dict[str, Any] | None = None) -> Any:
