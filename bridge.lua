@@ -875,8 +875,27 @@ end
 
 local clients = {}
 
+-- Clients are non-blocking (settimeout(0)), so one send() writes only what the
+-- kernel socket buffer accepts and reports the rest as a timeout. Large results
+-- (watch.list, traces) then reached the daemon truncated mid-JSON. Keep sending
+-- from the last byte written until the whole line is out.
 function send_response(client, response)
-  client:send(json.encode(response) .. "\n")
+  local data = json.encode(response) .. "\n"
+  local start = 1
+  while start <= #data do
+    local sent, err, partial = client:send(data, start)
+    local last = sent or partial
+    if last and last >= start then
+      start = last + 1
+    elseif err == "timeout" then
+      socket.select(nil, { client }, 1)
+    else
+      return
+    end
+    if err and err ~= "timeout" then
+      return
+    end
+  end
 end
 
 local function handle_line(client, line)
